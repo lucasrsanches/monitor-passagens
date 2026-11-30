@@ -17,6 +17,7 @@ def main():
     telegram.diagnose(db)
     rows, failures = [], []
     seen_at = store.now_iso()
+    store.kv_set(db, "last_collect", seen_at)   # usado pelo gate.py pra espaçar as coletas
     for name, fetch in (("voos", flights.fetch), ("Buser", lambda: buser.fetch(db)),
                         ("ClickBus", lambda: bus.fetch(db))):
         try:
