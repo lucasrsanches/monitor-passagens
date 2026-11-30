@@ -76,8 +76,6 @@ def format_deal(d, dest_name, origin_name):
     icon = "✈️" if d["mode"].startswith("aviao") else "🚌"
     off = round((1 - d["ratio"]) * 100)
     tag = "🔥 MENOR PREÇO JÁ VISTO" if d["is_record"] else "📉 perto do menor já visto"
-    if d["ratio"] <= 0.4:
-        tag = "🚨 POSSÍVEL ERRO DE TARIFA"
     details = " · ".join(x for x in (d.get("carrier"), d.get("info")) if x)
     extra = f"\n{details}" if details else ""
     if d.get("ret_date"):

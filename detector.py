@@ -38,8 +38,10 @@ def find_deals(db, rows, seen_at):
         price = r["price"]
         ratio = price / med
         is_record = price <= rec * config.NEAR_RECORD
-        if not ((is_record and ratio <= config.MAX_RATIO_VS_MEDIAN) or ratio <= config.EXTREME_RATIO):
+        if not (is_record and ratio <= config.MAX_RATIO_VS_MEDIAN):
             continue
+        if mode.startswith("aviao") and ratio < config.FLIGHT_MIN_RATIO:
+            continue   # barato demais pra ser verdade: preço velho do cache
 
         key = f"{mode}|{origin}|{dest}|{dep}" + (f"|{r['ret_date']}" if r.get("ret_date") else "")
         prev = store.last_alert(db, key)

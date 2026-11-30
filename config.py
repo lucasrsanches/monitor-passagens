@@ -16,7 +16,7 @@ NO_SINGLE_ALERT = {"onibus_volta"}   # a volta sozinha não gera alerta, só ent
 # Destinos nacionais aceitos (código de cidade/aeroporto -> nome bonito).
 # Qualquer destino fora desta lista é ignorado (ex.: voos internacionais).
 BR_DESTINATIONS = {
-    "RIO": "Rio de Janeiro", "BSB": "Brasília", "BHZ": "Belo Horizonte", "CNF": "Belo Horizonte",
+    "BSB": "Brasília", "BHZ": "Belo Horizonte", "CNF": "Belo Horizonte",
     "SSA": "Salvador", "REC": "Recife", "FOR": "Fortaleza", "POA": "Porto Alegre",
     "CWB": "Curitiba", "FLN": "Florianópolis", "NAT": "Natal", "MCZ": "Maceió",
     "JPA": "João Pessoa", "AJU": "Aracaju", "BEL": "Belém", "MAO": "Manaus",
@@ -29,7 +29,8 @@ BR_DESTINATIONS = {
     "CXJ": "Caxias do Sul", "CAC": "Cascavel", "STM": "Santarém", "IMP": "Imperatriz",
     "MOC": "Montes Claros", "IPN": "Ipatinga", "RAO": "Ribeirão Preto", "SJP": "São José do Rio Preto",
     "CPV": "Campina Grande", "PNZ": "Petrolina", "XAP": "Chapecó", "MAB": "Marabá",
-    "GIG": "Rio de Janeiro", "SDU": "Rio de Janeiro", "LEC": "Lençóis (Chapada Diamantina)",
+    # Rio de Janeiro (RIO/GIG/SDU) removido a pedido do Lucas em 29/11/2026.
+    "LEC": "Lençóis (Chapada Diamantina)",
     "BYO": "Bonito", "JTC": "Bauru", "PFB": "Passo Fundo", "UBA": "Uberaba", "GVR": "Governador Valadares",
 }
 
@@ -81,7 +82,6 @@ _PRIO1 = {  # pedido do Lucas: Peruíbe, BH, Floripa, Porto Alegre
     "porto-alegre-rs": [TIETE, BFUNDA, SANTO_ANDRE, SBC],
 }
 _PRIO2 = {  # cidades turísticas
-    "rio-de-janeiro-rj": [TIETE, SBC],
     "parati-rj": [TIETE, SANTO_ANDRE],
     "ubatuba-sp": [TIETE],
     "caraguatatuba-sp": [TIETE, SBC],
@@ -116,7 +116,6 @@ _BUSER = {  # destino slug -> (prioridade, origens)
     "belo-horizonte-mg": (1, [_BSP, _BSA, _BSBC]),
     "florianopolis-sc": (1, [_BSP]),
     "porto-alegre-rs": (1, [_BSP]),
-    "rio-de-janeiro-rj": (2, [_BSP, _BSA, _BSBC]),
     "parati-rj": (2, [_BSP]),
     "curitiba-pr": (2, [_BSP, _BSA, _BSBC]),
     "balneario-camboriu-sc": (2, [_BSP]),
@@ -146,7 +145,9 @@ BUS_TIME_BUDGET_SECONDS = 18 * 60   # tempo máximo de coleta de ônibus por exe
 MIN_SAMPLES = 25             # amostras mínimas da rota antes de qualquer alerta
 NEAR_RECORD = 1.05           # até 5% acima do menor preço já visto conta como "recorde"
 MAX_RATIO_VS_MEDIAN = 0.60   # e precisa estar pelo menos 40% abaixo da mediana
-EXTREME_RATIO = 0.40         # 60%+ abaixo da mediana alerta mesmo sem ser recorde (erro tarifário)
+# Voos mais de 60% abaixo do normal quase sempre são preço velho do cache (o Lucas conferiu:
+# não existiam mais). Por isso são descartados. Ônibus é lido na hora, então não tem esse filtro.
+FLIGHT_MIN_RATIO = 0.40
 MIN_DAYS_AHEAD = 1           # ignora partidas para hoje
 HISTORY_DAYS = 180           # janela do histórico usada na comparação
 REALERT_DROP = 0.95          # re-alerta a mesma viagem só se cair mais 5%
