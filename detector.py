@@ -38,7 +38,9 @@ def find_deals(db, rows, seen_at):
         price = r["price"]
         ratio = price / med
         is_record = price <= rec * config.NEAR_RECORD
-        if not (is_record and ratio <= config.MAX_RATIO_VS_MEDIAN):
+        max_ratio = (config.INTL_MAX_RATIO_VS_MEDIAN if dest in config.INTL_DESTINATIONS
+                     else config.MAX_RATIO_VS_MEDIAN)
+        if not (is_record and ratio <= max_ratio):
             continue
         if mode.startswith("aviao") and ratio < config.FLIGHT_MIN_RATIO:
             continue   # barato demais pra ser verdade: preço velho do cache

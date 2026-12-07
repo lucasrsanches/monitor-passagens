@@ -145,6 +145,9 @@ BUS_TIME_BUDGET_SECONDS = 18 * 60   # tempo máximo de coleta de ônibus por exe
 MIN_SAMPLES = 25             # amostras mínimas da rota antes de qualquer alerta
 NEAR_RECORD = 1.05           # até 5% acima do menor preço já visto conta como "recorde"
 MAX_RATIO_VS_MEDIAN = 0.60   # e precisa estar pelo menos 40% abaixo da mediana
+# Internacionais variam menos: em 13 dias nenhum chegou a 40% abaixo. Pedido do Lucas em
+# 07/12/2026: para eles basta estar 30% abaixo da mediana (e perto do recorde).
+INTL_MAX_RATIO_VS_MEDIAN = 0.70
 # Voos mais de 60% abaixo do normal quase sempre são preço velho do cache (o Lucas conferiu:
 # não existiam mais). Por isso são descartados. Ônibus é lido na hora, então não tem esse filtro.
 FLIGHT_MIN_RATIO = 0.40
